@@ -41,7 +41,7 @@ public class VoxelTools {
 
     public static final PermissionNode<Boolean> ITEM_USE_PERMISSION = new PermissionNode<>(
             MODID, "item", PermissionTypes.BOOLEAN,
-            (player, uuid, contexts) -> player != null && player.hasPermissions(VxConfig.SERVER_CONFIG.defaultPermLevel.get()));
+            (player, uuid, contexts) -> player != null && player.hasPermissions(VxConfig.SERVER.defaultPermLevel.get()));
 
     @SubscribeEvent
     public void onRegisterPermissionNodes(final PermissionGatherEvent.Nodes event) {

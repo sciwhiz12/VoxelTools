@@ -44,7 +44,7 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
         Level world = context.getLevel();
         Player player = context.getPlayer();
         if (!world.isClientSide && player != null && PermissionUtil
-                .checkForPermission(player) && VxConfig.Server.shovelFlattenRadius != 0) {
+                .checkForPermission(player) && VxConfig.SERVER.shovelFlattenRadius.get() != 0) {
             BlockPos pos = context.getClickedPos();
             if (player.isCrouching()) {
                 for (BlockPos targetPos : getFlattenRadius(pos)) {
@@ -60,18 +60,18 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
     }
 
     private Iterable<BlockPos> getDigRadius(BlockPos origin) {
-        int x = VxConfig.Server.shovelDigRadiusX;
-        int y = VxConfig.Server.shovelDigRadiusY;
-        int z = VxConfig.Server.shovelDigRadiusZ;
+        int x = VxConfig.SERVER.shovelDigRadiusX.get();
+        int y = VxConfig.SERVER.shovelDigRadiusY.get();
+        int z = VxConfig.SERVER.shovelDigRadiusZ.get();
         BlockPos cornerOne = origin.offset(x, y, z);
         BlockPos cornerTwo = origin.offset(-x, -y, -z);
         return BlockPos.betweenClosed(cornerOne, cornerTwo);
     }
 
     private Iterable<BlockPos> getFlattenRadius(BlockPos origin) {
-        int radius = VxConfig.Server.shovelFlattenRadius;
-        int height = VxConfig.Server.shovelFlattenHeight;
-        int offset = VxConfig.Server.shovelFlattenHeightOffset;
+        int radius = VxConfig.SERVER.shovelFlattenRadius.get();
+        int height = VxConfig.SERVER.shovelFlattenHeight.get();
+        int offset = VxConfig.SERVER.shovelFlattenHeightOffset.get();
         BlockPos cornerOne = origin.offset(radius, offset, radius);
         BlockPos cornerTwo = origin.offset(-radius, offset + height, -radius);
         return BlockPos.betweenClosed(cornerOne, cornerTwo);

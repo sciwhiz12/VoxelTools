@@ -11,12 +11,12 @@ import sciwhiz12.voxeltools.VxConfig;
 
 public class PermissionUtil {
     public static boolean hasPermission(Player player) {
-        return VxConfig.Server.enableItems && player instanceof ServerPlayer serverPlayer &&
+        return VxConfig.SERVER.enableItems.get() && player instanceof ServerPlayer serverPlayer &&
                 PermissionAPI.getPermission(serverPlayer, VoxelTools.ITEM_USE_PERMISSION);
     }
 
     public static boolean checkForPermission(Player player) {
-        if (!VxConfig.Server.enableItems) {
+        if (!VxConfig.SERVER.enableItems.get()) {
             if (player.isEffectiveAi() && player.acceptsFailure() && player.acceptsSuccess()) {
                 player.sendMessage(new TranslatableComponent("error.voxeltools.disabled").withStyle(ChatFormatting.RED),
                         Util.NIL_UUID);

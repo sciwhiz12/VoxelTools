@@ -132,7 +132,7 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
                 reach = reachAttr.getValue();
             }
             if (player.isCrouching()) {
-                reach = Math.max(VxConfig.Server.paintbrushRange, reach);
+                reach = Math.max(VxConfig.SERVER.paintbrushRange.get(), reach);
             }
             HitResult trace = BlockUtil.rangedRayTrace(world, player, ClipContext.Fluid.ANY, reach);
             if (trace.getType() == Type.BLOCK) {
