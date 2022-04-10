@@ -1,8 +1,8 @@
 package sciwhiz12.voxeltools.item;
 
-import net.minecraft.client.entity.player.ClientPlayerEntity;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.ItemStack;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 
 public interface IScrollListener {
     /**
@@ -10,7 +10,7 @@ public interface IScrollListener {
      *
      * @return whether to cancel the scroll event and send a packet to server
      */
-    boolean shouldSendScrollEvent(ClientPlayerEntity player, double scrollDelta);
+    boolean shouldSendScrollEvent(LocalPlayer player, double scrollDelta);
 
-    void onScroll(ItemStack stack, PlayerEntity entity, double scrollDelta);
+    void onScroll(ItemStack stack, Player entity, double scrollDelta);
 }

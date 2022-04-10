@@ -1,15 +1,15 @@
 package sciwhiz12.voxeltools.item;
 
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroup;
-import net.minecraft.item.ItemStack;
-import net.minecraftforge.fml.RegistryObject;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 import sciwhiz12.voxeltools.VoxelTools;
 
 public class VxItems {
-    public static final ItemGroup CREATIVE_TAB = (new ItemGroup("voxelTools") {
+    public static final CreativeModeTab CREATIVE_TAB = (new CreativeModeTab("voxelTools") {
         @Override
         public ItemStack makeIcon() {
             return new ItemStack(VxItems.dooplicator.get());

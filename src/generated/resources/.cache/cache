@@ -70,7 +70,7 @@ e0263cb939fedd7d6b8236f856dab97ad6ae18f4 assets/voxeltools/models/item/pliers.js
 3de79700d74b9fc3f2aa6d9f9dd21baf71e8b922 assets/voxeltools/models/item/shovel.json
 d640cf3ec3ac81f7553ba239b6dd4c08048becff assets/voxeltools/models/item/sledge.json
 3fc8001342f3a5ca799684f942658db4d0926f87 assets/voxeltools/models/item/test_item.json
-eb63626faee0de832f6a64542c1766adcd432381 data/voxeltools/tags/blocks/ground.json
+cbfe081b82de84dc6d6ce1663f46f5cfe1f5fa56 data/voxeltools/tags/blocks/ground.json
 d428c24ec75ff02e3ef1e2f59bbebcdc858ec74f data/voxeltools/tags/blocks/nether_vegetation.json
 1031b3e43e9cf373210e23280e6f3586994b1a21 data/voxeltools/tags/blocks/tree_matter.json
 3ee027c61c6859c03a6262c49ff47a732df85b14 data/voxeltools/tags/blocks/vegetation.json

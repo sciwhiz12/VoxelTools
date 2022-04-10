@@ -2,13 +2,12 @@ package sciwhiz12.voxeltools;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.common.ForgeConfigSpec.BooleanValue;
-import net.minecraftforge.common.ForgeConfigSpec.EnumValue;
 import net.minecraftforge.common.ForgeConfigSpec.IntValue;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.server.permission.DefaultPermissionLevel;
+import net.minecraftforge.fml.event.config.ModConfigEvent;
 import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -30,7 +29,7 @@ public final class VxConfig {
 
     public static class ServerSpec {
         public final BooleanValue enableItems;
-        public final EnumValue<DefaultPermissionLevel> defaultPermLevel;
+        public final IntValue defaultPermLevel;
         public final BooleanValue allowOverwrite;
 
         public final IntValue paintbrushRange;
@@ -54,7 +53,7 @@ public final class VxConfig {
             defaultPermLevel = builder.translation("config.voxeltools.defaultPermLevel").comment(
                     "The default permission level of the permission [voxeltools.item], which grants players access to " +
                             "VoxelTools.")
-                    .defineEnum("defaultPermLevel", Server.defaultPermLevel, DefaultPermissionLevel.values());
+                    .defineInRange("defaultPermLevel", Server.defaultPermLevel, 0, 4);
             allowOverwrite = builder.translation("config.voxeltools.allowOverwrite").comment(
                     "Whether to allow block-moving items (ie Graviton Sledge) to destroy blocks in their way when the " +
                             "player is sneaking.")
@@ -109,7 +108,7 @@ public final class VxConfig {
 
     public static class Server {
         public static boolean enableItems = true;
-        public static DefaultPermissionLevel defaultPermLevel = DefaultPermissionLevel.OP;
+        public static int defaultPermLevel = 2;
         public static boolean allowOverwrite = true;
 
         public static int paintbrushRange = 16;
@@ -148,7 +147,7 @@ public final class VxConfig {
     }
 
     @SubscribeEvent
-    public static void onModConfigEvent(final ModConfig.ModConfigEvent event) {
+    public static void onModConfigEvent(final ModConfigEvent event) {
         final ModConfig config = event.getConfig();
         if (config.getSpec() == VxConfig.serverSpec) { Server.bakeConfig(config); }
     }

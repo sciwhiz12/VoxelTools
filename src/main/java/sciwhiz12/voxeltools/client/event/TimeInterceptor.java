@@ -1,7 +1,7 @@
 package sciwhiz12.voxeltools.client.event;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.TickEvent.Phase;
 import net.minecraftforge.event.TickEvent.PlayerTickEvent;
@@ -25,8 +25,8 @@ public class TimeInterceptor {
         if (event.phase == Phase.START && event.side == LogicalSide.CLIENT) {
             boolean hasClock = false;
             ItemStack clockStack = ItemStack.EMPTY;
-            for (int i = 0; i < event.player.inventory.getContainerSize(); ++i) {
-                ItemStack stack = event.player.inventory.getItem(i);
+            for (int i = 0; i < event.player.getInventory().getContainerSize(); ++i) {
+                ItemStack stack = event.player.getInventory().getItem(i);
                 if (stack.getItem() instanceof ClockItem && stack.getCount() > 0) {
                     if (ClockItem.isActive(stack)) {
                         hasClock = true;
@@ -35,7 +35,7 @@ public class TimeInterceptor {
                     }
                 }
             }
-            ItemStack stack = event.player.inventory.getCarried();
+            ItemStack stack = event.player.inventoryMenu.getCarried();
             if (stack.getItem() instanceof ClockItem && stack.getCount() > 0) {
                 if (ClockItem.isActive(stack)) {
                     hasClock = true;

@@ -1,12 +1,12 @@
 package sciwhiz12.voxeltools.event;
 
-import net.minecraft.item.ItemStack;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.Event.Result;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 import sciwhiz12.voxeltools.VoxelTools;
 import sciwhiz12.voxeltools.item.ILeftClicker;
 import sciwhiz12.voxeltools.net.LeftClickEmptyPacket;

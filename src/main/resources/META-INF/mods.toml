@@ -1,12 +1,12 @@
 modLoader="javafml"
-loaderVersion="[34,)"
+loaderVersion="[40,)"
 license="MIT License"
 
 [[mods]]
 modId="voxeltools"
 version="${file.jarVersion}"
 displayName="Voxel Tools"
-authors="sciwhiz12" #optional
+authors="sciwhiz12"
 description='''
 Adds powerful tools from the Voxel Box.
 '''
@@ -14,11 +14,11 @@ Adds powerful tools from the Voxel Box.
 [[dependencies.voxeltools]]
     modId="forge"
     mandatory=true
-    versionRange="[34.0.0,)"
+    versionRange="[40.0.44,)"
     side="BOTH"
-    
+
 [[dependencies.voxeltools]]
     modId="minecraft"
     mandatory=true
-    versionRange="[1.16.3]"
+    versionRange="[1.18.2,1.19)"
     side="BOTH"

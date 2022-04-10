@@ -1,39 +1,31 @@
 package sciwhiz12.voxeltools.datagen;
 
-import net.minecraft.block.Blocks;
 import net.minecraft.data.DataGenerator;
+import net.minecraft.data.tags.BlockTagsProvider;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
-import net.minecraftforge.common.data.ForgeBlockTagsProvider;
 import sciwhiz12.voxeltools.VxTags;
-
-import java.nio.file.Path;
 
 import static sciwhiz12.voxeltools.VoxelTools.MODID;
 
-public class TagsBlock extends ForgeBlockTagsProvider {
-    protected String modId;
-
+public class TagsBlock extends BlockTagsProvider {
     public TagsBlock(DataGenerator dataGenerator, ExistingFileHelper existingFileHelper) {
-        super(dataGenerator, existingFileHelper);
-        this.modId = MODID;
+        super(dataGenerator, MODID, existingFileHelper);
     }
 
     @Override
     public void addTags() {
-        super.addTags();
-
         tag(VxTags.GROUND)
                 .addTag(Tags.Blocks.COBBLESTONE)
-                .addTag(Tags.Blocks.DIRT)
                 .addTag(Tags.Blocks.END_STONES)
                 .addTag(Tags.Blocks.ORES)
                 .addTag(Tags.Blocks.STONE)
                 .addTag(Tags.Blocks.SANDSTONE)
                 .addTag(BlockTags.BASE_STONE_NETHER)
                 .addTag(BlockTags.CORAL_BLOCKS)
+                .addTag(BlockTags.DIRT)
                 .addTag(BlockTags.ICE)
                 .addTag(BlockTags.MUSHROOM_GROW_BLOCK)
                 .addTag(BlockTags.SAND)
@@ -41,7 +33,7 @@ public class TagsBlock extends ForgeBlockTagsProvider {
                 .add(Blocks.CLAY)
                 .add(Blocks.FARMLAND)
                 .add(Blocks.GLOWSTONE)
-                .add(Blocks.GRASS_PATH)
+                .add(Blocks.DIRT_PATH)
                 .add(Blocks.GRAVEL)
                 .add(Blocks.MAGMA_BLOCK)
                 .add(Blocks.SNOW)
@@ -94,12 +86,6 @@ public class TagsBlock extends ForgeBlockTagsProvider {
                 .add(Blocks.TALL_SEAGRASS)
                 .add(Blocks.VINE)
                 .add(Blocks.WHEAT);
-    }
-
-    @Override
-    protected Path getPath(ResourceLocation id) {
-        if (!id.getNamespace().equals(modId)) return null;
-        return super.getPath(id);
     }
 
     @Override

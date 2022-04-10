@@ -1,18 +1,18 @@
 package sciwhiz12.voxeltools.item;
 
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.util.Direction;
-import net.minecraft.util.Hand;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.World;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 public interface ILeftClicker {
     interface OnEmpty extends ILeftClicker {
-        void onLeftClickEmpty(PlayerEntity player, World world, Hand hand);
+        void onLeftClickEmpty(Player player, Level world, InteractionHand hand);
     }
 
     interface OnBlock extends ILeftClicker {
-        void onLeftClickBlock(PlayerEntity player, World world, Hand hand, BlockPos pos, Direction face);
+        void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face);
     }
 
     interface OnBoth extends OnEmpty, OnBlock {}

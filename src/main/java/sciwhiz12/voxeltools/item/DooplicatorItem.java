@@ -1,15 +1,15 @@
 package sciwhiz12.voxeltools.item;
 
-import net.minecraft.block.BlockState;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
-import net.minecraft.item.ItemUseContext;
-import net.minecraft.util.ActionResultType;
-import net.minecraft.util.text.StringTextComponent;
-import net.minecraft.util.text.TextFormatting;
-import net.minecraft.util.text.TranslationTextComponent;
-import net.minecraft.world.World;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import sciwhiz12.voxeltools.util.PermissionUtil;
 
 public class DooplicatorItem extends Item {
@@ -18,23 +18,23 @@ public class DooplicatorItem extends Item {
     }
 
     @Override
-    public ActionResultType useOn(ItemUseContext context) {
-        World world = context.getLevel();
-        PlayerEntity player = context.getPlayer();
+    public InteractionResult useOn(UseOnContext context) {
+        Level world = context.getLevel();
+        Player player = context.getPlayer();
         if (!world.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
             BlockState state = world.getBlockState(context.getClickedPos());
             Item i = state.getBlock().asItem();
             ItemStack stack = new ItemStack(state.getBlock().asItem());
             stack.setCount(stack.getMaxStackSize());
-            if (player.inventory.add(stack)) {
-                player.displayClientMessage(new TranslationTextComponent("status.voxeltools.dooplicator.dooped",
-                        new StringTextComponent(String.valueOf(stack.getMaxStackSize()))
-                                .withStyle(TextFormatting.DARK_PURPLE),
-                        new TranslationTextComponent(state.getBlock().getDescriptionId()).withStyle(TextFormatting.GREEN))
-                        .withStyle(TextFormatting.BLUE), false);
-                return ActionResultType.SUCCESS;
+            if (player.getInventory().add(stack)) {
+                player.displayClientMessage(new TranslatableComponent("status.voxeltools.dooplicator.dooped",
+                        new TextComponent(String.valueOf(stack.getMaxStackSize()))
+                                .withStyle(ChatFormatting.DARK_PURPLE),
+                        new TranslatableComponent(state.getBlock().getDescriptionId()).withStyle(ChatFormatting.GREEN))
+                        .withStyle(ChatFormatting.BLUE), false);
+                return InteractionResult.SUCCESS;
             }
         }
-        return ActionResultType.PASS;
+        return InteractionResult.PASS;
     }
 }

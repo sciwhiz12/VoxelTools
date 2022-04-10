@@ -1,15 +1,15 @@
 package sciwhiz12.voxeltools.client.event;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.entity.player.ClientPlayerEntity;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.Hand;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.InputEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
-import net.minecraftforge.fml.network.PacketDistributor;
+import net.minecraftforge.network.PacketDistributor;
 import sciwhiz12.voxeltools.VoxelTools;
 import sciwhiz12.voxeltools.item.IScrollListener;
 import sciwhiz12.voxeltools.net.ScrollPacket;
@@ -21,8 +21,8 @@ public class ScrollListener {
     public static void onScrollInput(InputEvent.MouseScrollEvent event) {
         // Client side event
         @SuppressWarnings("resource")
-        ClientPlayerEntity player = Minecraft.getInstance().player;
-        for (Hand hand : Hand.values()) {
+        LocalPlayer player = Minecraft.getInstance().player;
+        for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             if (stack.getItem() instanceof IScrollListener && !event.isCanceled()) {
                 boolean sendPacket = ((IScrollListener) stack.getItem())

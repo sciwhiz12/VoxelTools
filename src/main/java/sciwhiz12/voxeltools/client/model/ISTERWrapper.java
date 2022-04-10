@@ -1,24 +1,24 @@
 package sciwhiz12.voxeltools.client.model;
 
-import com.mojang.blaze3d.matrix.MatrixStack;
-import net.minecraft.client.renderer.model.IBakedModel;
-import net.minecraft.client.renderer.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.model.ItemCameraTransforms.TransformType;
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.block.model.ItemTransforms.TransformType;
 import net.minecraftforge.client.model.BakedModelWrapper;
 
-public class ISTERWrapper extends BakedModelWrapper<IBakedModel> {
+public class ISTERWrapper extends BakedModelWrapper<BakedModel> {
     private TransformType currentPerspective;
 
-    public ISTERWrapper(IBakedModel parent, TransformType perspective) {
+    public ISTERWrapper(BakedModel parent, TransformType perspective) {
         super(parent);
         this.currentPerspective = perspective;
     }
 
-    public ISTERWrapper(IBakedModel parent) {
+    public ISTERWrapper(BakedModel parent) {
         this(parent, TransformType.NONE);
     }
 
-    public IBakedModel getOriginalModel() {
+    public BakedModel getOriginalModel() {
         return originalModel;
     }
 
@@ -32,7 +32,7 @@ public class ISTERWrapper extends BakedModelWrapper<IBakedModel> {
     }
 
     @Override
-    public IBakedModel handlePerspective(ItemCameraTransforms.TransformType cameraTransformType, MatrixStack mat) {
+    public BakedModel handlePerspective(ItemTransforms.TransformType cameraTransformType, PoseStack mat) {
         this.currentPerspective = cameraTransformType;
         return new ISTERWrapper(originalModel.handlePerspective(cameraTransformType, mat), cameraTransformType);
     }

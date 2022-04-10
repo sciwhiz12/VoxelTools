@@ -1,20 +1,21 @@
 package sciwhiz12.voxeltools.util;
 
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.state.Property;
-import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.MathHelper;
-import net.minecraft.util.math.RayTraceContext;
-import net.minecraft.util.math.RayTraceResult;
-import net.minecraft.util.math.vector.Vector3d;
-import net.minecraft.world.IWorldReader;
-import net.minecraft.world.World;
-import net.minecraftforge.common.util.Constants;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.Map.Entry;
 import java.util.function.BiPredicate;
@@ -45,20 +46,20 @@ public class BlockUtil {
         return prop.getName((T) val);
     }
 
-    public static RayTraceResult rangedRayTrace(World worldIn, PlayerEntity player, RayTraceContext.FluidMode fluidMode,
+    public static HitResult rangedRayTrace(Level worldIn, Player player, ClipContext.Fluid fluidMode,
             double range) {
-        float f = player.xRot;
-        float f1 = player.yRot;
-        Vector3d vec3d = player.getEyePosition(1.0F);
-        float f2 = MathHelper.cos(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
-        float f3 = MathHelper.sin(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
-        float f4 = -MathHelper.cos(-f * ((float) Math.PI / 180F));
-        float f5 = MathHelper.sin(-f * ((float) Math.PI / 180F));
+        float f = player.getXRot();
+        float f1 = player.getYRot();
+        Vec3 vec3d = player.getEyePosition(1.0F);
+        float f2 = Mth.cos(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
+        float f3 = Mth.sin(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
+        float f4 = -Mth.cos(-f * ((float) Math.PI / 180F));
+        float f5 = Mth.sin(-f * ((float) Math.PI / 180F));
         float f6 = f3 * f4;
         float f7 = f2 * f4;
-        Vector3d vec3d1 = vec3d.add((double) f6 * range, (double) f5 * range, (double) f7 * range);
+        Vec3 vec3d1 = vec3d.add((double) f6 * range, (double) f5 * range, (double) f7 * range);
         return worldIn
-                .clip(new RayTraceContext(vec3d, vec3d1, RayTraceContext.BlockMode.OUTLINE, fluidMode, player));
+                .clip(new ClipContext(vec3d, vec3d1, ClipContext.Block.OUTLINE, fluidMode, player));
     }
 
     /**
@@ -73,27 +74,31 @@ public class BlockUtil {
      *                     block
      * @return Whether the move operation was successful
      */
-    public static boolean moveBlock(World world, BlockPos origin, BlockPos target,
-            BiPredicate<IWorldReader, BlockPos> allowMove, BiPredicate<IWorldReader, BlockPos> deleteOrigin) {
+    public static boolean moveBlock(Level world, BlockPos origin, BlockPos target,
+            BiPredicate<LevelReader, BlockPos> allowMove, BiPredicate<LevelReader, BlockPos> deleteOrigin) {
         boolean moveSuccess = false;
         if (allowMove.test(world, target)) {
             BlockState originState = world.getBlockState(origin);
-            TileEntity originTile = world.getBlockEntity(origin);
+            BlockEntity originTile = world.getBlockEntity(origin);
 
-            moveSuccess = world.setBlock(target, originState, Constants.BlockFlags.DEFAULT);
+            moveSuccess = world.setBlock(target, originState, Block.UPDATE_ALL);
 
             if (moveSuccess) {
                 if (deleteOrigin.test(world, origin)) {
-                    world.setBlock(origin, Blocks.AIR.defaultBlockState(), Constants.BlockFlags.DEFAULT);
-                    if (originTile != null) { world.setBlockEntity(origin, null); }
+                    world.setBlock(origin, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    if (originTile != null) { world.removeBlockEntity(origin); }
                 }
                 if (originTile != null) {
-                    originTile.setPosition(target);
-                    originTile.clearRemoved();
-                    originTile.setChanged();
-                    world.setBlockEntity(target, originTile);
+                    final CompoundTag originData = originTile.saveWithFullMetadata();
+                    originData.putInt("x", target.getX());
+                    originData.putInt("y", target.getX());
+                    originData.putInt("z", target.getX());
+                    final BlockEntity newTile = BlockEntity.loadStatic(target, originState, originData);
+                    if (newTile != null) {
+                        world.setBlockEntity(newTile);
+                    }
                 }
-                world.levelEvent(Constants.WorldEvents.BREAK_BLOCK_EFFECTS, target, Block.getId(originState));
+                world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, target, Block.getId(originState));
             }
         }
         return moveSuccess;
