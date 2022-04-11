@@ -1,15 +1,11 @@
 package sciwhiz12.voxeltools.net;
 
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraftforge.fml.LogicalSide;
 import net.minecraftforge.network.NetworkEvent;
 import sciwhiz12.voxeltools.client.event.TimeInterceptor;
 
 import java.util.function.Supplier;
 
-/**
- * Server to client packet ONLY
- */
 public class SetFreezeTimePacket {
     private final boolean freeze;
     private final long time;
@@ -19,22 +15,28 @@ public class SetFreezeTimePacket {
         this.time = freezeTime;
     }
 
-    public static void encode(SetFreezeTimePacket pkt, FriendlyByteBuf buf) {
-        buf.writeBoolean(pkt.freeze);
-        buf.writeLong(pkt.time);
+    public SetFreezeTimePacket(final FriendlyByteBuf buf) {
+        this.freeze = buf.readBoolean();
+        this.time = buf.readLong();
     }
 
-    public static SetFreezeTimePacket decode(FriendlyByteBuf buf) {
-        return new SetFreezeTimePacket(buf.readBoolean(), buf.readLong());
+    public void encode(FriendlyByteBuf buf) {
+        buf.writeBoolean(this.freeze);
+        buf.writeLong(this.time);
     }
 
-    public static void handlePacket(SetFreezeTimePacket pkt, Supplier<NetworkEvent.Context> ctx) {
-        if (ctx.get().getDirection().getReceptionSide() == LogicalSide.CLIENT) {
-            ctx.get().enqueueWork(() -> {
-                TimeInterceptor.freezeTime = pkt.freeze;
-                TimeInterceptor.frozenTime = pkt.time;
-            });
-        }
+    public void handle(Supplier<NetworkEvent.Context> ctx) {
+        ctx.get().enqueueWork(() -> {
+            if (this.freeze) {
+                // When freezing, ensure the stored time is set first before freezing time, to avoid flickering
+                TimeInterceptor.frozenTime = this.time;
+                TimeInterceptor.freezeTime = true;
+            } else {
+                // When thawing, ensure we unset the frozen state first before setting stored time, to avoid flickering
+                TimeInterceptor.freezeTime = false;
+                TimeInterceptor.frozenTime = this.time;
+            }
+        });
         ctx.get().setPacketHandled(true);
     }
 }

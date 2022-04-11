@@ -1,6 +1,7 @@
 package sciwhiz12.voxeltools.net;
 
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkEvent;
@@ -17,20 +18,24 @@ public class ScrollPacket {
         this.scrollDelta = scrollDelta;
     }
 
-    public static void encode(ScrollPacket pkt, FriendlyByteBuf buf) {
-        buf.writeEnum(pkt.hand);
-        buf.writeDouble(pkt.scrollDelta);
+    public ScrollPacket(final FriendlyByteBuf buf) {
+        this.hand = buf.readEnum(InteractionHand.class);
+        this.scrollDelta = buf.readDouble();
     }
 
-    public static ScrollPacket decode(FriendlyByteBuf buf) {
-        return new ScrollPacket(buf.readEnum(InteractionHand.class), buf.readDouble());
+    public void encode(FriendlyByteBuf buf) {
+        buf.writeEnum(this.hand);
+        buf.writeDouble(this.scrollDelta);
     }
 
-    public static void handlePacket(ScrollPacket pkt, Supplier<NetworkEvent.Context> ctx) {
+    public void handle(Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
-            ItemStack stack = ctx.get().getSender().getItemInHand(pkt.hand);
+            final ServerPlayer player = ctx.get().getSender();
+            if (player == null) return;
+
+            final ItemStack stack = player.getItemInHand(this.hand);
             if (stack.getItem() instanceof IScrollListener item) {
-                item.onScroll(stack, ctx.get().getSender(), pkt.scrollDelta);
+                item.onScroll(stack, player, this.scrollDelta);
             }
         });
         ctx.get().setPacketHandled(true);

@@ -17,18 +17,18 @@ public class VxNetwork {
     public static void registerPackets() {
         CHANNEL.messageBuilder(LeftClickEmptyPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(LeftClickEmptyPacket::encode)
-                .decoder(LeftClickEmptyPacket::decode)
-                .consumer(LeftClickEmptyPacket::handlePacket)
+                .decoder(LeftClickEmptyPacket::new)
+                .consumer(LeftClickEmptyPacket::handle)
                 .add();
         CHANNEL.messageBuilder(ScrollPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(ScrollPacket::encode)
-                .decoder(ScrollPacket::decode)
-                .consumer(ScrollPacket::handlePacket)
+                .decoder(ScrollPacket::new)
+                .consumer(ScrollPacket::handle)
                 .add();
         CHANNEL.messageBuilder(SetFreezeTimePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(SetFreezeTimePacket::encode)
-                .decoder(SetFreezeTimePacket::decode)
-                .consumer(SetFreezeTimePacket::handlePacket)
+                .decoder(SetFreezeTimePacket::new)
+                .consumer(SetFreezeTimePacket::handle)
                 .add();
     }
 }
