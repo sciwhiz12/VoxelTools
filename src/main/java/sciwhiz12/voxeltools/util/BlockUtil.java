@@ -3,7 +3,6 @@ package sciwhiz12.voxeltools.util;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -28,18 +27,11 @@ public class BlockUtil {
 
     public static HitResult rangedRayTrace(Level worldIn, Player player, ClipContext.Fluid fluidMode,
             double range) {
-        float f = player.getXRot();
-        float f1 = player.getYRot();
-        Vec3 vec3d = player.getEyePosition(1.0F);
-        float f2 = Mth.cos(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
-        float f3 = Mth.sin(-f1 * ((float) Math.PI / 180F) - (float) Math.PI);
-        float f4 = -Mth.cos(-f * ((float) Math.PI / 180F));
-        float f5 = Mth.sin(-f * ((float) Math.PI / 180F));
-        float f6 = f3 * f4;
-        float f7 = f2 * f4;
-        Vec3 vec3d1 = vec3d.add((double) f6 * range, (double) f5 * range, (double) f7 * range);
-        return worldIn
-                .clip(new ClipContext(vec3d, vec3d1, ClipContext.Block.OUTLINE, fluidMode, player));
+        // See Entity#pick
+        Vec3 startVector = player.getEyePosition(1.0F);
+        Vec3 viewVector = player.getViewVector(1.0F);
+        Vec3 endVector = startVector.add(viewVector.x * range, viewVector.y * range, viewVector.z * range);
+        return worldIn.clip(new ClipContext(startVector, endVector, ClipContext.Block.OUTLINE, fluidMode, player));
     }
 
     /**
