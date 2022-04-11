@@ -29,45 +29,45 @@ public class PaintbrushRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     @Override
-    public void renderByItem(ItemStack itemStack, TransformType transform, PoseStack matrixStack,
-            MultiBufferSource buffer, int combinedLight, int combinedOverlay) {
+    public void renderByItem(ItemStack stack, TransformType transform, PoseStack poseStack,
+            MultiBufferSource bufferSource, int packedLight, int packedOverlay) {
         final Minecraft mc = Minecraft.getInstance();
         final ItemRenderer itemRenderer = mc.getItemRenderer();
         boolean renderItem = true;
-        BakedModel brushModel = itemRenderer.getModel(itemStack, null, null, 0);
+        BakedModel brushModel = itemRenderer.getModel(stack, null, null, 0);
         if (transform == TransformType.GUI) {
-            CompoundTag tag = itemStack.getTagElement(PaintbrushItem.TAG_ID_STOREDBLOCK);
+            CompoundTag tag = stack.getTagElement(PaintbrushItem.TAG_ID_STOREDBLOCK);
             if (tag != null) {
-                matrixStack.pushPose();
-                matrixStack.mulPose(Vector3f.XP.rotationDegrees(30));
-                matrixStack.mulPose(Vector3f.YP.rotationDegrees(225));
+                poseStack.pushPose();
+                poseStack.mulPose(Vector3f.XP.rotationDegrees(30));
+                poseStack.mulPose(Vector3f.YP.rotationDegrees(225));
                 if (Screen.hasShiftDown()) {
                     renderItem = false;
-                    matrixStack.translate(-0.66D, 0.25D, -0.66D);
-                    matrixStack.scale(0.625F, 0.625F, 0.625F);
+                    poseStack.translate(-0.66D, 0.25D, -0.66D);
+                    poseStack.scale(0.625F, 0.625F, 0.625F);
                 } else {
-                    matrixStack.scale(0.35F, 0.35F, 0.35F);
-                    matrixStack.translate(-2D, 0.5D, -2D);
+                    poseStack.scale(0.35F, 0.35F, 0.35F);
+                    poseStack.translate(-2D, 0.5D, -2D);
                 }
                 Lighting.setupFor3DItems();
                 BlockState state = NbtUtils.readBlockState(tag);
                 MultiBufferSource.BufferSource specialBuffer = Minecraft.getInstance().renderBuffers().bufferSource();
                 Minecraft.getInstance().getBlockRenderer()
-                        .renderSingleBlock(state, matrixStack, specialBuffer, combinedLight, combinedOverlay,
+                        .renderSingleBlock(state, poseStack, specialBuffer, packedLight, packedOverlay,
                                 EmptyModelData.INSTANCE);
                 specialBuffer.endBatch();
                 Lighting.setupForFlatItems();
-                matrixStack.popPose();
+                poseStack.popPose();
             }
         }
         if (renderItem) {
-            matrixStack.pushPose();
-            VertexConsumer builder = ItemRenderer
-                    .getFoilBuffer(buffer, ItemBlockRenderTypes.getRenderType(itemStack, true), true, itemStack.hasFoil());
-            itemRenderer.renderQuadList(matrixStack, builder,
-                    brushModel.getQuads(null, null, new Random(42L), EmptyModelData.INSTANCE), itemStack, combinedLight,
-                    combinedOverlay);
-            matrixStack.popPose();
+            poseStack.pushPose();
+            VertexConsumer consumer = ItemRenderer
+                    .getFoilBuffer(bufferSource, ItemBlockRenderTypes.getRenderType(stack, true), true, stack.hasFoil());
+            itemRenderer.renderQuadList(poseStack, consumer,
+                    brushModel.getQuads(null, null, new Random(42L), EmptyModelData.INSTANCE), stack, packedLight,
+                    packedOverlay);
+            poseStack.popPose();
         }
     }
 }

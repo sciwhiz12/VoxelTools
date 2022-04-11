@@ -26,7 +26,7 @@ public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDestroyRadius(VxConfig.SERVER.chainsawCutRadius.get(), pos)) {
                 if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.TREE_MATTER)
@@ -44,16 +44,14 @@ public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
+        Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (!world.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
-            ServerLevel serverWorld = (ServerLevel) world;
-
+        if (!level.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
             if (!player.isCrouching()) {
                 for (BlockPos targetPos : getDestroyRadius(VxConfig.SERVER.chainsawCleanRadius.get(), context.getClickedPos())) {
                     if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.VEGETATION)
-                            .contains(world.getBlockState(targetPos).getBlock())) {
-                        world.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
+                            .contains(level.getBlockState(targetPos).getBlock())) {
+                        level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                     }
                 }
                 return InteractionResult.SUCCESS;

@@ -20,31 +20,31 @@ public class SledgeItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
-            BlockPos target = pos.relative(face.getOpposite());
-            BlockUtil.moveBlock(world, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
+            BlockPos target = pos.relative(direction.getOpposite());
+            BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                     .getBlock() instanceof LiquidBlock, (w, p) -> true);
         }
     }
 
     @Override
-    public boolean onBlockStartBreak(ItemStack itemstack, BlockPos pos, Player player) {
+    public boolean onBlockStartBreak(ItemStack stack, BlockPos pos, Player player) {
         return true;
     }
 
-    public boolean canAttackBlock(BlockState state, Level worldIn, BlockPos pos, Player player) {
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
         return false;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
+        Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (!world.isClientSide && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(player)) {
             BlockPos pos = context.getClickedPos();
             BlockPos target = pos.relative(context.getClickedFace());
-            BlockUtil.moveBlock(world, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
+            BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                     .getBlock() instanceof LiquidBlock, (w, p) -> true);
             return InteractionResult.SUCCESS;
         }

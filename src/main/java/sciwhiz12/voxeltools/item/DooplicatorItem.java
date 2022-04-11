@@ -19,10 +19,10 @@ public class DooplicatorItem extends Item {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
+        Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (!world.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
-            BlockState state = world.getBlockState(context.getClickedPos());
+        if (!level.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
+            BlockState state = level.getBlockState(context.getClickedPos());
             Item i = state.getBlock().asItem();
             ItemStack stack = new ItemStack(state.getBlock().asItem());
             stack.setCount(stack.getMaxStackSize());

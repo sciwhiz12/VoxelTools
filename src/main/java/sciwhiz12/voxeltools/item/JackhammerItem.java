@@ -21,7 +21,7 @@ public class JackhammerItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             player.level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos,
                     Block.getId(player.level.getBlockState(pos)));
@@ -30,22 +30,22 @@ public class JackhammerItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public boolean onBlockStartBreak(ItemStack itemstack, BlockPos pos, Player player) {
+    public boolean onBlockStartBreak(ItemStack stack, BlockPos pos, Player player) {
         return true;
     }
 
-    public boolean canAttackBlock(BlockState state, Level worldIn, BlockPos pos, Player player) {
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
         return false;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
-        if (!world.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        Level level = context.getLevel();
+        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
             BlockPos pos = context.getClickedPos();
-            world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos,
+            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos,
                     Block.getId(context.getPlayer().level.getBlockState(pos)));
-            world.setBlock(pos, Blocks.AIR.defaultBlockState(),
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(),
                     Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS);
             return InteractionResult.SUCCESS;
         }

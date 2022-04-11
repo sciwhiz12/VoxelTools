@@ -29,8 +29,8 @@ public class ScrollPacket {
     public static void handlePacket(ScrollPacket pkt, Supplier<NetworkEvent.Context> ctx) {
         ctx.get().enqueueWork(() -> {
             ItemStack stack = ctx.get().getSender().getItemInHand(pkt.hand);
-            if (stack.getItem() instanceof IScrollListener) {
-                ((IScrollListener) stack.getItem()).onScroll(stack, ctx.get().getSender(), pkt.scrollDelta);
+            if (stack.getItem() instanceof IScrollListener item) {
+                item.onScroll(stack, ctx.get().getSender(), pkt.scrollDelta);
             }
         });
         ctx.get().setPacketHandled(true);

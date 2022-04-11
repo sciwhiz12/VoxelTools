@@ -24,13 +24,13 @@ public class TestItem extends Item implements ILeftClicker.OnBoth {
     }
 
     @Override
-    public void onLeftClickEmpty(Player player, Level world, InteractionHand hand) {
-        printInfo("onLeftClickEmpty: LeftClick on Empty", player, world, hand, null, null);
+    public void onLeftClickEmpty(Player player, Level level, InteractionHand hand) {
+        printInfo("onLeftClickEmpty: LeftClick on Empty", player, level, hand, null, null);
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
-        printInfo("onLeftClickBlock: LeftClick on Block", player, world, hand, null, null);
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
+        printInfo("onLeftClickBlock: LeftClick on Block", player, level, hand, null, null);
     }
 
     @Override
@@ -48,14 +48,14 @@ public class TestItem extends Item implements ILeftClicker.OnBoth {
         return InteractionResultHolder.success(player.getItemInHand(hand));
     }
 
-    public static void printInfo(String infoString, Player player, Level world, InteractionHand hand, @Nullable BlockPos pos,
-            @Nullable Direction face) {
+    public static void printInfo(String infoString, Player player, Level level, InteractionHand hand, @Nullable BlockPos pos,
+            @Nullable Direction direction) {
         UnaryOperator<Style> whiteBold = style -> style.withBold(true).applyFormat(ChatFormatting.WHITE);
         MutableComponent text = new TextComponent("")
                 .append(new TextComponent("[TEST_ITEM] ").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
                         .append(new TextComponent(infoString).withStyle(whiteBold))).append("\n")
                 .append(new TextComponent("  logical side: ").withStyle(ChatFormatting.DARK_AQUA)
-                        .append(new TextComponent(world.isClientSide ? "CLIENT" : "SERVER")
+                        .append(new TextComponent(level.isClientSide ? "CLIENT" : "SERVER")
                                 .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE))).append("\n")
                 .append(new TextComponent("  player: ").withStyle(ChatFormatting.DARK_AQUA)
                         .append(player.getName().plainCopy().withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));

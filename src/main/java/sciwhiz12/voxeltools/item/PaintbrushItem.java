@@ -56,7 +56,7 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level worldIn, List<Component> tooltip, TooltipFlag flagIn) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (!stack.hasTag() || !stack.getOrCreateTag().contains(TAG_ID_STOREDBLOCK)) {
             tooltip.add(new TranslatableComponent("tooltip.voxeltools.paintbrush.empty").withStyle(ChatFormatting.GRAY));
             return;
@@ -78,7 +78,7 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             ItemStack stack = player.getItemInHand(hand);
             if (player.isCrouching()) {
@@ -100,24 +100,24 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
-        if (!world.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        Level level = context.getLevel();
+        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
             ItemStack stack = context.getItemInHand();
             if (!stack.hasTag() || !stack.getOrCreateTag().contains(TAG_ID_STOREDBLOCK)) {
                 sendEmptyStatus(context.getPlayer());
                 return InteractionResult.PASS;
             }
             BlockState state = NbtUtils.readBlockState(stack.getOrCreateTagElement(TAG_ID_STOREDBLOCK));
-            world.setBlockAndUpdate(context.getClickedPos(), state);
+            level.setBlockAndUpdate(context.getClickedPos(), state);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!world.isClientSide && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(player)) {
             if (!stack.hasTag() || !stack.getOrCreateTag().contains(TAG_ID_STOREDBLOCK)) {
                 sendEmptyStatus(player);
                 return InteractionResultHolder.pass(stack);
@@ -131,10 +131,10 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
             if (player.isCrouching()) {
                 reach = Math.max(VxConfig.SERVER.paintbrushRange.get(), reach);
             }
-            HitResult trace = BlockUtil.rangedRayTrace(world, player, ClipContext.Fluid.ANY, reach);
+            HitResult trace = BlockUtil.rangedRayTrace(level, player, ClipContext.Fluid.ANY, reach);
             if (trace.getType() == Type.BLOCK) {
                 BlockPos pos = ((BlockHitResult) trace).getBlockPos();
-                world.setBlockAndUpdate(pos, state);
+                level.setBlockAndUpdate(pos, state);
                 player.swing(hand, true);
             } else if (trace.getType() == Type.MISS) {
                 sendStatus(player, "status.voxeltools.paintbrush.current", ChatFormatting.GRAY,

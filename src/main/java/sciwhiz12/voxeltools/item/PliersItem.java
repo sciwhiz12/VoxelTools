@@ -18,10 +18,10 @@ public class PliersItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
-            BlockPos target = pos.relative(face.getOpposite());
-            BlockUtil.moveBlock(world, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
+            BlockPos target = pos.relative(direction.getOpposite());
+            BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                     .getBlock() instanceof LiquidBlock, (w, p) -> false);
         }
         return;
@@ -29,11 +29,11 @@ public class PliersItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
-        if (!world.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        Level level = context.getLevel();
+        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
             BlockPos pos = context.getClickedPos();
             BlockPos target = pos.relative(context.getClickedFace());
-            BlockUtil.moveBlock(world, pos, target,
+            BlockUtil.moveBlock(level, pos, target,
                     (w, p) -> context.getPlayer().isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                             .getBlock() instanceof LiquidBlock, (w, p) -> false);
             return InteractionResult.SUCCESS;

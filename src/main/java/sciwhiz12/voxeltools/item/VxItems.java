@@ -16,7 +16,9 @@ public class VxItems {
         }
     }).setRecipeFolderName("voxel_tools");
 
-    private static final Item.Properties TOOL_PROPERTIES = new Item.Properties().setNoRepair().defaultDurability(0)
+    private static final Item.Properties TOOL_PROPERTIES = new Item.Properties()
+            .setNoRepair()
+            .defaultDurability(0)
             .stacksTo(1)
             .tab(VxItems.CREATIVE_TAB);
 

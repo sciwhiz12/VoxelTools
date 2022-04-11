@@ -35,14 +35,14 @@ public class ClockItem extends Item implements IScrollListener {
     }
 
     @Override
-    public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!world.isClientSide && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(player)) {
             if (player.isCrouching()) {
                 boolean newState = !isActive(stack);
                 stack.getOrCreateTag().putBoolean(TAG_ENABLED, newState);
                 float pitch = newState ? 1.1F : 0.9F;
-                world.playSound(null, player.getX(), player.getY(), player.getZ(),
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
                         SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.3F, pitch);
                 checkConflicts(stack, player);
                 checkActiveAndUpdate(stack, player);
@@ -77,9 +77,9 @@ public class ClockItem extends Item implements IScrollListener {
     }
 
     @Override
-    public void inventoryTick(ItemStack stack, Level worldIn, Entity entityIn, int itemSlot, boolean isSelected) {
-        if (entityIn instanceof Player && isActive(stack)) {
-            checkConflicts(stack, (Player) entityIn);
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int itemSlot, boolean isSelected) {
+        if (entity instanceof Player && isActive(stack)) {
+            checkConflicts(stack, (Player) entity);
         }
     }
 

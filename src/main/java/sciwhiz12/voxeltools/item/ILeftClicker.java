@@ -8,11 +8,11 @@ import net.minecraft.world.level.Level;
 
 public interface ILeftClicker {
     interface OnEmpty extends ILeftClicker {
-        void onLeftClickEmpty(Player player, Level world, InteractionHand hand);
+        void onLeftClickEmpty(Player player, Level level, InteractionHand hand);
     }
 
     interface OnBlock extends ILeftClicker {
-        void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face);
+        void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction);
     }
 
     interface OnBoth extends OnEmpty, OnBlock {}

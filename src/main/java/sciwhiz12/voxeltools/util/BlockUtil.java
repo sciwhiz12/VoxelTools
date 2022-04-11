@@ -35,9 +35,9 @@ public class BlockUtil {
     }
 
     /**
-     * Moves a block in the world.
+     * Moves a block in the level.
      *
-     * @param world        The world where the move takes place
+     * @param level        The level where the move takes place
      * @param origin       The position of the original block
      * @param target       The target position
      * @param allowMove    A {@link BiPredicate} on whether to perform the move
@@ -46,31 +46,31 @@ public class BlockUtil {
      *                     block
      * @return Whether the move operation was successful
      */
-    public static boolean moveBlock(Level world, BlockPos origin, BlockPos target,
+    public static boolean moveBlock(Level level, BlockPos origin, BlockPos target,
             BiPredicate<LevelReader, BlockPos> allowMove, BiPredicate<LevelReader, BlockPos> deleteOrigin) {
         boolean moveSuccess = false;
-        if (allowMove.test(world, target)) {
-            BlockState originState = world.getBlockState(origin);
-            BlockEntity originTile = world.getBlockEntity(origin);
+        if (allowMove.test(level, target)) {
+            BlockState originState = level.getBlockState(origin);
+            BlockEntity originBE = level.getBlockEntity(origin);
 
-            moveSuccess = world.setBlock(target, originState, Block.UPDATE_ALL);
+            moveSuccess = level.setBlock(target, originState, Block.UPDATE_ALL);
 
             if (moveSuccess) {
-                if (deleteOrigin.test(world, origin)) {
-                    world.setBlock(origin, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                    if (originTile != null) { world.removeBlockEntity(origin); }
+                if (deleteOrigin.test(level, origin)) {
+                    level.setBlock(origin, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                    if (originBE != null) { level.removeBlockEntity(origin); }
                 }
-                if (originTile != null) {
-                    final CompoundTag originData = originTile.saveWithFullMetadata();
+                if (originBE != null) {
+                    final CompoundTag originData = originBE.saveWithFullMetadata();
                     originData.putInt("x", target.getX());
                     originData.putInt("y", target.getX());
                     originData.putInt("z", target.getX());
-                    final BlockEntity newTile = BlockEntity.loadStatic(target, originState, originData);
-                    if (newTile != null) {
-                        world.setBlockEntity(newTile);
+                    final BlockEntity newBE = BlockEntity.loadStatic(target, originState, originData);
+                    if (newBE != null) {
+                        level.setBlockEntity(newBE);
                     }
                 }
-                world.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, target, Block.getId(originState));
+                level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, target, Block.getId(originState));
             }
         }
         return moveSuccess;

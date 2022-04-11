@@ -22,15 +22,15 @@ import static sciwhiz12.voxeltools.VoxelTools.LOGGER;
 public class ClientSetup {
     public static final Marker CLIENT = MarkerManager.getMarker("CLIENT");
 
-    public static final ClampedItemPropertyFunction CLOCK_PROPERTY = (stack, clientWorld, livingEntity, seed) -> {
+    public static final ClampedItemPropertyFunction CLOCK_PROPERTY = (stack, clientLevel, livingEntity, seed) -> {
         double value = 0F;
         Entity entity = livingEntity != null ? livingEntity : stack.getEntityRepresentation();
         if (entity != null) {
-            if (clientWorld == null && entity.level instanceof ClientLevel) {
-                clientWorld = (ClientLevel) entity.level;
+            if (clientLevel == null && entity.level instanceof ClientLevel entityLevel) {
+                clientLevel = entityLevel;
             }
-            if (clientWorld != null) {
-                value = clientWorld.dimensionType().timeOfDay(stack.getOrCreateTag().getLong(ClockItem.TAG_FIXED_TIME));
+            if (clientLevel != null) {
+                value = clientLevel.dimensionType().timeOfDay(stack.getOrCreateTag().getLong(ClockItem.TAG_FIXED_TIME));
             }
         }
         return (float) Mth.positiveModulo(value, 1.0D);

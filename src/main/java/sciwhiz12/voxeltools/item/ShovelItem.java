@@ -23,12 +23,12 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
     }
 
     @Override
-    public void onLeftClickBlock(Player player, Level world, InteractionHand hand, BlockPos pos, Direction face) {
+    public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDigRadius(pos)) {
                 if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.GROUND)
-                        .contains(world.getBlockState(targetPos).getBlock())) {
-                    world.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
+                        .contains(level.getBlockState(targetPos).getBlock())) {
+                    level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                 }
             }
         }
@@ -41,16 +41,16 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
-        Level world = context.getLevel();
+        Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (!world.isClientSide && player != null && PermissionUtil
+        if (!level.isClientSide && player != null && PermissionUtil
                 .checkForPermission(player) && VxConfig.SERVER.shovelFlattenRadius.get() != 0) {
             BlockPos pos = context.getClickedPos();
             if (player.isCrouching()) {
                 for (BlockPos targetPos : getFlattenRadius(pos)) {
                     if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.GROUND)
-                            .contains(world.getBlockState(targetPos).getBlock())) {
-                        world.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
+                            .contains(level.getBlockState(targetPos).getBlock())) {
+                        level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                     }
                 }
                 return InteractionResult.SUCCESS;

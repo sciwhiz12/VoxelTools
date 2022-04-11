@@ -31,8 +31,7 @@ public class LeftClickEmptyPacket {
             ItemStack stack = player.getItemInHand(pkt.hand);
             if (stack != null && !stack.isEmpty()) {
                 Item item = stack.getItem();
-                if (item instanceof ILeftClicker.OnEmpty) {
-                    ILeftClicker.OnEmpty tool = (ILeftClicker.OnEmpty) item;
+                if (item instanceof ILeftClicker.OnEmpty tool) {
                     tool.onLeftClickEmpty(player, player.level, pkt.hand);
                 }
             }
