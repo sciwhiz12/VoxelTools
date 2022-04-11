@@ -7,13 +7,9 @@ import net.minecraftforge.common.ForgeConfigSpec.IntValue;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import org.apache.commons.lang3.tuple.Pair;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 @EventBusSubscriber(modid = VoxelTools.MODID, bus = Bus.MOD)
 public final class VxConfig {
-    public static final Logger LOGGER = LogManager.getLogger();
-
     static final ForgeConfigSpec serverSpec;
     public static final Server SERVER;
 
@@ -22,8 +18,6 @@ public final class VxConfig {
         serverSpec = specPair.getRight();
         SERVER = specPair.getLeft();
     }
-
-    public static final String ITEM_USE_PERMISSION = "voxeltools.item";
 
     public static class Server {
         public final BooleanValue enableItems;
