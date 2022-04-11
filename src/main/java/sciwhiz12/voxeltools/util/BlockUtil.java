@@ -1,6 +1,6 @@
 package sciwhiz12.voxeltools.util;
 
-import com.google.common.collect.ImmutableMap;
+import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -13,37 +13,17 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.Map.Entry;
 import java.util.function.BiPredicate;
 
 public class BlockUtil {
-    public static final String TAG_ID_STOREDBLOCK = "StoredBlock";
-
     public static String toStringFromState(BlockState state) {
-        StringBuilder str = new StringBuilder();
-        str.append("[");
-        boolean first = true;
-        ImmutableMap<Property<?>, Comparable<?>> immutablemap = state.getValues();
-        if (!immutablemap.isEmpty()) {
-            for (Entry<Property<?>, Comparable<?>> entry : immutablemap.entrySet()) {
-                if (!first) str.append(",");
-                first = false;
-                Property<?> prop = entry.getKey();
-                str.append(prop.getName());
-                str.append("=");
-                str.append(getName(prop, entry.getValue()));
-            }
-        }
-        return str.append("]").toString();
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <T extends Comparable<T>> String getName(Property<T> prop, Comparable<?> val) {
-        return prop.getName((T) val);
+        final String serializedState = BlockStateParser.serialize(state);
+        final int stateStart = serializedState.indexOf('[');
+        if (stateStart == -1) return "[]"; // Empty state
+        return serializedState.substring(stateStart);
     }
 
     public static HitResult rangedRayTrace(Level worldIn, Player player, ClipContext.Fluid fluidMode,
