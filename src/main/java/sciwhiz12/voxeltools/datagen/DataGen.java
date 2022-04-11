@@ -6,15 +6,15 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.forge.event.lifecycle.GatherDataEvent;
-import org.apache.logging.log4j.Marker;
-import org.apache.logging.log4j.MarkerManager;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
 
 import static sciwhiz12.voxeltools.VoxelTools.LOGGER;
 import static sciwhiz12.voxeltools.VoxelTools.MODID;
 
 @EventBusSubscriber(modid = MODID, bus = Bus.MOD)
 public class DataGen {
-    public static final Marker DATAGEN = MarkerManager.getMarker("DATAGEN");
+    public static final Marker DATAGEN = MarkerFactory.getMarker("DATAGEN");
 
     @SubscribeEvent
     static void onGatherData(GatherDataEvent event) {

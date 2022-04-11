@@ -10,8 +10,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import org.apache.logging.log4j.Marker;
-import org.apache.logging.log4j.MarkerManager;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
 import sciwhiz12.voxeltools.VoxelTools;
 import sciwhiz12.voxeltools.item.ClockItem;
 import sciwhiz12.voxeltools.item.VxItems;
@@ -20,7 +20,7 @@ import static sciwhiz12.voxeltools.VoxelTools.LOGGER;
 
 @EventBusSubscriber(value = Dist.CLIENT, modid = VoxelTools.MODID, bus = Bus.MOD)
 public class ClientSetup {
-    public static final Marker CLIENT = MarkerManager.getMarker("CLIENT");
+    public static final Marker CLIENT = MarkerFactory.getMarker("CLIENT");
 
     public static final ClampedItemPropertyFunction CLOCK_PROPERTY = (stack, clientLevel, livingEntity, seed) -> {
         double value = 0F;

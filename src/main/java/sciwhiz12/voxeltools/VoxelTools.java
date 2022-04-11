@@ -1,5 +1,6 @@
 package sciwhiz12.voxeltools;
 
+import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -11,10 +12,9 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.server.permission.events.PermissionGatherEvent;
 import net.minecraftforge.server.permission.nodes.PermissionNode;
 import net.minecraftforge.server.permission.nodes.PermissionTypes;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.apache.logging.log4j.Marker;
-import org.apache.logging.log4j.MarkerManager;
+import org.slf4j.Logger;
+import org.slf4j.Marker;
+import org.slf4j.MarkerFactory;
 import sciwhiz12.voxeltools.item.VxItems;
 import sciwhiz12.voxeltools.net.VxNetwork;
 
@@ -22,8 +22,8 @@ import sciwhiz12.voxeltools.net.VxNetwork;
 public class VoxelTools {
     public static final String MODID = "voxeltools";
 
-    public static final Logger LOGGER = LogManager.getLogger();
-    public static final Marker COMMON = MarkerManager.getMarker("COMMON");
+    public static final Logger LOGGER = LogUtils.getLogger();
+    public static final Marker COMMON = MarkerFactory.getMarker("COMMON");
 
     public VoxelTools() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
