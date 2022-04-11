@@ -10,12 +10,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.registries.ForgeRegistries;
 import sciwhiz12.voxeltools.VxConfig;
 import sciwhiz12.voxeltools.VxTags;
 import sciwhiz12.voxeltools.util.PermissionUtil;
-
-import static java.util.Objects.requireNonNull;
 
 public class ShovelItem extends Item implements ILeftClicker.OnBlock {
     public ShovelItem(Properties properties) {
@@ -26,8 +23,7 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDigRadius(pos)) {
-                if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.GROUND)
-                        .contains(level.getBlockState(targetPos).getBlock())) {
+                if (level.getBlockState(targetPos).is(VxTags.GROUND)) {
                     level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                 }
             }
@@ -48,8 +44,7 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
             BlockPos pos = context.getClickedPos();
             if (player.isCrouching()) {
                 for (BlockPos targetPos : getFlattenRadius(pos)) {
-                    if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.GROUND)
-                            .contains(level.getBlockState(targetPos).getBlock())) {
+                    if (level.getBlockState(targetPos).is(VxTags.GROUND)) {
                         level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                     }
                 }

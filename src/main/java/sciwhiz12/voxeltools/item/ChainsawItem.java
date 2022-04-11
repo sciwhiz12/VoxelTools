@@ -2,7 +2,6 @@ package sciwhiz12.voxeltools.item;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -11,14 +10,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraftforge.registries.ForgeRegistries;
 import sciwhiz12.voxeltools.VxConfig;
 import sciwhiz12.voxeltools.VxTags;
 import sciwhiz12.voxeltools.util.PermissionUtil;
 
 import java.util.Collections;
-
-import static java.util.Objects.requireNonNull;
 
 public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
     public ChainsawItem(Properties properties) {
@@ -29,8 +25,7 @@ public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
         if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDestroyRadius(VxConfig.SERVER.chainsawCutRadius.get(), pos)) {
-                if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.TREE_MATTER)
-                        .contains(player.level.getBlockState(targetPos).getBlock())) {
+                if (player.level.getBlockState(targetPos).is(VxTags.TREE_MATTER)) {
                     player.level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                 }
             }
@@ -49,8 +44,7 @@ public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
         if (!level.isClientSide && player != null && PermissionUtil.checkForPermission(player)) {
             if (!player.isCrouching()) {
                 for (BlockPos targetPos : getDestroyRadius(VxConfig.SERVER.chainsawCleanRadius.get(), context.getClickedPos())) {
-                    if (requireNonNull(ForgeRegistries.BLOCKS.tags()).getTag(VxTags.VEGETATION)
-                            .contains(level.getBlockState(targetPos).getBlock())) {
+                    if (level.getBlockState(targetPos).is(VxTags.VEGETATION)) {
                         level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());
                     }
                 }
