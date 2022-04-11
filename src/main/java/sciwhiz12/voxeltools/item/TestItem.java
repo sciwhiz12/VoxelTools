@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.function.UnaryOperator;
 
-public class TestItem extends Item implements ILeftClicker.OnBoth {
+public class TestItem extends Item implements ILeftClicker.OnEmpty, ILeftClicker.OnBlock {
     public TestItem(Properties properties) {
         super(properties);
     }

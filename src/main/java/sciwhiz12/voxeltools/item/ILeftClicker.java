@@ -14,6 +14,4 @@ public interface ILeftClicker {
     interface OnBlock extends ILeftClicker {
         void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction);
     }
-
-    interface OnBoth extends OnEmpty, OnBlock {}
 }
