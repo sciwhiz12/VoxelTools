@@ -59,12 +59,6 @@ minecraft {
     }
 }
 
-repositories {
-    maven {
-        url 'https://www.dogforce-games.com/maven/'
-    }
-}
-
 configurations {
     dataImplementation.extendsFrom implementation
 }
