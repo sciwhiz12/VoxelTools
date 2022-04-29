@@ -5,7 +5,6 @@ plugins {
     id 'org.spongepowered.mixin' version '0.7.+'
 }
 apply from: 'gradle/version.gradle'
-apply from: 'https://raw.githubusercontent.com/SizableShrimp/Forge-Class-Remapper/main/classremapper.gradle'
 
 version = versions.getVersion()
 println "Mod version: $version"
