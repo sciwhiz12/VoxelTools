@@ -21,7 +21,7 @@ public class ShovelItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
-        if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDigRadius(pos)) {
                 if (level.getBlockState(targetPos).is(VxTags.GROUND)) {
                     level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());

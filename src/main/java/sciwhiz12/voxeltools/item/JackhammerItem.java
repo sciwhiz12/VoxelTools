@@ -22,7 +22,7 @@ public class JackhammerItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
-        if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide() && PermissionUtil.checkForPermission(player)) {
             player.level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos,
                     Block.getId(player.level.getBlockState(pos)));
             player.level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);

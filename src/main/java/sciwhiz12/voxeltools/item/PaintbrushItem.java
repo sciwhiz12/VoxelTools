@@ -79,7 +79,7 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
-        if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide() && PermissionUtil.checkForPermission(player)) {
             ItemStack stack = player.getItemInHand(hand);
             if (player.isCrouching()) {
                 stack.removeTagKey(TAG_ID_STOREDBLOCK);

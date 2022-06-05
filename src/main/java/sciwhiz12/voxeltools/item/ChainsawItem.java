@@ -23,7 +23,7 @@ public class ChainsawItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
-        if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide() && PermissionUtil.checkForPermission(player)) {
             for (BlockPos targetPos : getDestroyRadius(VxConfig.SERVER.chainsawCutRadius.get(), pos)) {
                 if (player.level.getBlockState(targetPos).is(VxTags.TREE_MATTER)) {
                     player.level.setBlockAndUpdate(targetPos, Blocks.AIR.defaultBlockState());

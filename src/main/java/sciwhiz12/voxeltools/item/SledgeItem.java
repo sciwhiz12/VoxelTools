@@ -21,7 +21,7 @@ public class SledgeItem extends Item implements ILeftClicker.OnBlock {
 
     @Override
     public void onLeftClickBlock(Player player, Level level, InteractionHand hand, BlockPos pos, Direction direction) {
-        if (player.isEffectiveAi() && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide() && PermissionUtil.checkForPermission(player)) {
             BlockPos target = pos.relative(direction.getOpposite());
             BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                     .getBlock() instanceof LiquidBlock, (w, p) -> true);
