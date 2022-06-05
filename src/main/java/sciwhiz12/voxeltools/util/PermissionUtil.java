@@ -17,13 +17,13 @@ public class PermissionUtil {
 
     public static boolean checkForPermission(Player player) {
         if (!VxConfig.SERVER.enableItems.get()) {
-            if (!player.getLevel().isClientSide() && player.acceptsFailure() && player.acceptsSuccess()) {
+            if (!player.getLevel().isClientSide() && player.acceptsFailure()) {
                 player.sendMessage(new TranslatableComponent("error.voxeltools.disabled").withStyle(ChatFormatting.RED),
                         Util.NIL_UUID);
             }
             return false;
         } else if (player instanceof ServerPlayer serverPlayer && !PermissionAPI.getPermission(serverPlayer, VoxelTools.ITEM_USE_PERMISSION)) {
-            if (!player.getLevel().isClientSide() && player.acceptsFailure() && player.acceptsSuccess()) {
+            if (!player.getLevel().isClientSide() && player.acceptsFailure()) {
                 player.sendMessage(
                         new TranslatableComponent("error.voxeltools.no_permission").withStyle(ChatFormatting.RED),
                         Util.NIL_UUID);
