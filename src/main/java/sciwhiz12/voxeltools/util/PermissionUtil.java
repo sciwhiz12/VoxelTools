@@ -10,11 +10,6 @@ import sciwhiz12.voxeltools.VoxelTools;
 import sciwhiz12.voxeltools.VxConfig;
 
 public class PermissionUtil {
-    public static boolean hasPermission(Player player) {
-        return VxConfig.SERVER.enableItems.get() && player instanceof ServerPlayer serverPlayer &&
-                PermissionAPI.getPermission(serverPlayer, VoxelTools.ITEM_USE_PERMISSION);
-    }
-
     public static boolean checkForPermission(Player player) {
         if (!VxConfig.SERVER.enableItems.get()) {
             if (!player.getLevel().isClientSide() && player.acceptsFailure()) {
