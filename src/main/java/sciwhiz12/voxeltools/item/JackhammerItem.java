@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.state.BlockState;
 import sciwhiz12.voxeltools.util.PermissionUtil;
 
+import java.util.Objects;
+
 public class JackhammerItem extends Item implements ILeftClicker.OnBlock {
     public JackhammerItem(Properties properties) {
         super(properties);
@@ -41,7 +43,7 @@ public class JackhammerItem extends Item implements ILeftClicker.OnBlock {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(Objects.requireNonNull(context.getPlayer()))) {
             BlockPos pos = context.getClickedPos();
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos,
                     Block.getId(context.getPlayer().level.getBlockState(pos)));

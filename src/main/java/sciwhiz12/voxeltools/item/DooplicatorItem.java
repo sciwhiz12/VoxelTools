@@ -1,8 +1,7 @@
 package sciwhiz12.voxeltools.item;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -11,6 +10,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import sciwhiz12.voxeltools.util.PermissionUtil;
+
+import static net.minecraft.network.chat.Component.*;
 
 public class DooplicatorItem extends Item {
     public DooplicatorItem(Properties properties) {
@@ -27,10 +28,10 @@ public class DooplicatorItem extends Item {
             ItemStack stack = new ItemStack(state.getBlock().asItem());
             stack.setCount(stack.getMaxStackSize());
             if (player.getInventory().add(stack)) {
-                player.displayClientMessage(new TranslatableComponent("status.voxeltools.dooplicator.dooped",
-                        new TextComponent(String.valueOf(stack.getMaxStackSize()))
+                player.displayClientMessage(translatable("status.voxeltools.dooplicator.dooped",
+                        literal(String.valueOf(stack.getMaxStackSize()))
                                 .withStyle(ChatFormatting.DARK_PURPLE),
-                        new TranslatableComponent(state.getBlock().getDescriptionId()).withStyle(ChatFormatting.GREEN))
+                        translatable(state.getBlock().getDescriptionId()).withStyle(ChatFormatting.GREEN))
                         .withStyle(ChatFormatting.BLUE), false);
                 return InteractionResult.SUCCESS;
             }

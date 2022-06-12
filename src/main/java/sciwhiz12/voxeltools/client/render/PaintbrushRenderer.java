@@ -16,12 +16,11 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.client.model.data.EmptyModelData;
 import sciwhiz12.voxeltools.item.PaintbrushItem;
-
-import java.util.Random;
 
 public class PaintbrushRenderer extends BlockEntityWithoutLevelRenderer {
     public PaintbrushRenderer(BlockEntityRenderDispatcher blockEntityRenderDispatcher, EntityModelSet entityModelSet) {
@@ -65,7 +64,7 @@ public class PaintbrushRenderer extends BlockEntityWithoutLevelRenderer {
             VertexConsumer consumer = ItemRenderer
                     .getFoilBuffer(bufferSource, ItemBlockRenderTypes.getRenderType(stack, true), true, stack.hasFoil());
             itemRenderer.renderQuadList(poseStack, consumer,
-                    brushModel.getQuads(null, null, new Random(42L), EmptyModelData.INSTANCE), stack, packedLight,
+                    brushModel.getQuads(null, null, RandomSource.create(42L), EmptyModelData.INSTANCE), stack, packedLight,
                     packedOverlay);
             poseStack.popPose();
         }

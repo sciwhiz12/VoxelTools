@@ -8,8 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -34,8 +32,11 @@ import sciwhiz12.voxeltools.util.PermissionUtil;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
 
+import static net.minecraft.network.chat.Component.literal;
+import static net.minecraft.network.chat.Component.translatable;
 import static sciwhiz12.voxeltools.util.BlockUtil.toStringFromState;
 
 public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
@@ -58,21 +59,21 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (!stack.hasTag() || !stack.getOrCreateTag().contains(TAG_ID_STOREDBLOCK)) {
-            tooltip.add(new TranslatableComponent("tooltip.voxeltools.paintbrush.empty").withStyle(ChatFormatting.GRAY));
+            tooltip.add(translatable("tooltip.voxeltools.paintbrush.empty").withStyle(ChatFormatting.GRAY));
             return;
         }
         BlockState state = NbtUtils.readBlockState(stack.getOrCreateTagElement(TAG_ID_STOREDBLOCK));
-        tooltip.add(new TranslatableComponent("tooltip.voxeltools.paintbrush.block.name",
-                new TranslatableComponent(state.getBlock().getDescriptionId()).withStyle(ChatFormatting.GREEN))
+        tooltip.add(translatable("tooltip.voxeltools.paintbrush.block.name",
+                translatable(state.getBlock().getDescriptionId()).withStyle(ChatFormatting.GREEN))
                 .withStyle(ChatFormatting.GRAY));
         if (!state.getBlock().getStateDefinition().getProperties().isEmpty()) {
             if (Screen.hasShiftDown()) {
-                tooltip.add(new TranslatableComponent("tooltip.voxeltools.paintbrush.block.state",
-                        new TextComponent(toStringFromState(state)).withStyle(ChatFormatting.GREEN))
+                tooltip.add(translatable("tooltip.voxeltools.paintbrush.block.state",
+                        literal(toStringFromState(state)).withStyle(ChatFormatting.GREEN))
                         .withStyle(ChatFormatting.GRAY));
             } else {
                 tooltip.add(
-                        new TranslatableComponent("tooltip.voxeltools.paintbrush.sneak").withStyle(ChatFormatting.GRAY));
+                        translatable("tooltip.voxeltools.paintbrush.sneak").withStyle(ChatFormatting.GRAY));
             }
         }
     }
@@ -101,7 +102,7 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(Objects.requireNonNull(context.getPlayer()))) {
             ItemStack stack = context.getItemInHand();
             if (!stack.hasTag() || !stack.getOrCreateTag().contains(TAG_ID_STOREDBLOCK)) {
                 sendEmptyStatus(context.getPlayer());
@@ -153,11 +154,11 @@ public class PaintbrushItem extends Item implements ILeftClicker.OnBlock {
         sendStatus(player, translationKey, customColor, null);
     }
 
-    private static void sendStatus(Player player, String translationKey, ChatFormatting customColor, String extraKey) {
+    private static void sendStatus(Player player, String translationKey, ChatFormatting customColor, @Nullable String extraKey) {
         Component extra = null;
         if (extraKey != null) {
-            extra = new TranslatableComponent(extraKey).withStyle(ChatFormatting.GREEN);
+            extra = translatable(extraKey).withStyle(ChatFormatting.GREEN);
         }
-        player.displayClientMessage(new TranslatableComponent(translationKey, extra).withStyle(customColor), true);
+        player.displayClientMessage(translatable(translationKey, extra).withStyle(customColor), true);
     }
 }

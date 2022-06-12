@@ -14,6 +14,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import sciwhiz12.voxeltools.util.BlockUtil;
 import sciwhiz12.voxeltools.util.PermissionUtil;
 
+import java.util.Objects;
+
 public class SledgeItem extends Item implements ILeftClicker.OnBlock {
     public SledgeItem(Properties properties) {
         super(properties);
@@ -41,7 +43,7 @@ public class SledgeItem extends Item implements ILeftClicker.OnBlock {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (!level.isClientSide && PermissionUtil.checkForPermission(player)) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(Objects.requireNonNull(player))) {
             BlockPos pos = context.getClickedPos();
             BlockPos target = pos.relative(context.getClickedFace());
             BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)

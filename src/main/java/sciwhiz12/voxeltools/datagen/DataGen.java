@@ -22,14 +22,8 @@ public class DataGen {
         DataGenerator gen = event.getGenerator();
         ExistingFileHelper existingFileHelper = event.getExistingFileHelper();
 
-        if (event.includeClient()) {
-            LOGGER.debug(DATAGEN, "Adding data providers for client assets");
-            gen.addProvider(new Languages(gen));
-            gen.addProvider(new ItemModels(gen, existingFileHelper));
-        }
-        if (event.includeServer()) {
-            LOGGER.debug(DATAGEN, "Adding data providers for server data");
-            gen.addProvider(new TagsBlock(gen, existingFileHelper));
-        }
+        gen.addProvider(event.includeClient(), new Languages(gen));
+        gen.addProvider(event.includeClient(), new ItemModels(gen, existingFileHelper));
+        gen.addProvider(event.includeServer(), new TagsBlock(gen, existingFileHelper));
     }
 }

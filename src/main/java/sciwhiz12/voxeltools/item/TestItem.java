@@ -5,7 +5,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -17,6 +16,8 @@ import net.minecraft.world.level.Level;
 
 import javax.annotation.Nullable;
 import java.util.function.UnaryOperator;
+
+import static net.minecraft.network.chat.Component.literal;
 
 public class TestItem extends Item implements ILeftClicker.OnEmpty, ILeftClicker.OnBlock {
     public TestItem(Properties properties) {
@@ -51,26 +52,24 @@ public class TestItem extends Item implements ILeftClicker.OnEmpty, ILeftClicker
     public static void printInfo(String infoString, Player player, Level level, InteractionHand hand, @Nullable BlockPos pos,
             @Nullable Direction direction) {
         UnaryOperator<Style> whiteBold = style -> style.withBold(true).applyFormat(ChatFormatting.WHITE);
-        MutableComponent text = new TextComponent("")
-                .append(new TextComponent("[TEST_ITEM] ").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
-                        .append(new TextComponent(infoString).withStyle(whiteBold))).append("\n")
-                .append(new TextComponent("  logical side: ").withStyle(ChatFormatting.DARK_AQUA)
-                        .append(new TextComponent(level.isClientSide ? "CLIENT" : "SERVER")
+        MutableComponent text = literal("")
+                .append(literal("[TEST_ITEM] ").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD)
+                        .append(literal(infoString).withStyle(whiteBold))).append("\n")
+                .append(literal("  logical side: ").withStyle(ChatFormatting.DARK_AQUA)
+                        .append(literal(level.isClientSide ? "CLIENT" : "SERVER")
                                 .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE))).append("\n")
-                .append(new TextComponent("  player: ").withStyle(ChatFormatting.DARK_AQUA)
+                .append(literal("  player: ").withStyle(ChatFormatting.DARK_AQUA)
                         .append(player.getName().plainCopy().withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));
-        if (hand != null) {
-            text.append("\n").append(new TextComponent("  hand: ").withStyle(ChatFormatting.DARK_AQUA)
-                    .append(new TextComponent(hand.toString())
-                            .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));
-        }
+        text.append("\n").append(literal("  hand: ").withStyle(ChatFormatting.DARK_AQUA)
+                .append(literal(hand.toString())
+                        .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));
         if (pos != null) {
-            text.append("\n").append(new TextComponent("  pos: ").withStyle(ChatFormatting.DARK_AQUA)
-                    .append(new TextComponent(pos.toString())
+            text.append("\n").append(literal("  pos: ").withStyle(ChatFormatting.DARK_AQUA)
+                    .append(literal(pos.toString())
                             .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));
         }
-        text.append("\n").append(new TextComponent("  dimension: ").withStyle(ChatFormatting.DARK_AQUA)
-                .append(new TextComponent(player.level.dimension().location().toString())
+        text.append("\n").append(literal("  dimension: ").withStyle(ChatFormatting.DARK_AQUA)
+                .append(literal(player.level.dimension().location().toString())
                         .withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)));
         player.displayClientMessage(text, false);
     }

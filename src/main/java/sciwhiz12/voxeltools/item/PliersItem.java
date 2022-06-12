@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.LiquidBlock;
 import sciwhiz12.voxeltools.util.BlockUtil;
 import sciwhiz12.voxeltools.util.PermissionUtil;
 
+import java.util.Objects;
+
 public class PliersItem extends Item implements ILeftClicker.OnBlock {
     public PliersItem(Properties properties) {
         super(properties);
@@ -24,13 +26,12 @@ public class PliersItem extends Item implements ILeftClicker.OnBlock {
             BlockUtil.moveBlock(level, pos, target, (w, p) -> player.isCrouching() || w.isEmptyBlock(p) || w.getBlockState(p)
                     .getBlock() instanceof LiquidBlock, (w, p) -> false);
         }
-        return;
     }
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
-        if (!level.isClientSide && PermissionUtil.checkForPermission(context.getPlayer())) {
+        if (!level.isClientSide && PermissionUtil.checkForPermission(Objects.requireNonNull(context.getPlayer()))) {
             BlockPos pos = context.getClickedPos();
             BlockPos target = pos.relative(context.getClickedFace());
             BlockUtil.moveBlock(level, pos, target,

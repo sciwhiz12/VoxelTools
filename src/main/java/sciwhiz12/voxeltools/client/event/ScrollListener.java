@@ -15,13 +15,14 @@ import sciwhiz12.voxeltools.item.IScrollListener;
 import sciwhiz12.voxeltools.net.ScrollPacket;
 import sciwhiz12.voxeltools.net.VxNetwork;
 
+import java.util.Objects;
+
 @EventBusSubscriber(value = Dist.CLIENT, bus = Bus.FORGE, modid = VoxelTools.MODID)
 public class ScrollListener {
     @SubscribeEvent
     public static void onScrollInput(InputEvent.MouseScrollEvent event) {
         // Client side event
-        @SuppressWarnings("resource")
-        LocalPlayer player = Minecraft.getInstance().player;
+        LocalPlayer player = Objects.requireNonNull(Minecraft.getInstance().player);
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
             if (stack.getItem() instanceof IScrollListener && !event.isCanceled()) {

@@ -8,9 +8,11 @@ import net.minecraftforge.client.event.ModelBakeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber;
 import net.minecraftforge.fml.common.Mod.EventBusSubscriber.Bus;
+import net.minecraftforge.registries.ForgeRegistries;
 import sciwhiz12.voxeltools.VoxelTools;
 import sciwhiz12.voxeltools.item.VxItems;
 
+import java.util.Objects;
 import java.util.function.Function;
 
 @EventBusSubscriber(value = Dist.CLIENT, bus = Bus.MOD, modid = VoxelTools.MODID)
@@ -21,7 +23,7 @@ public class ModelHandler {
     }
 
     private static void overrideItemModel(ModelBakeEvent event, Item item, Function<BakedModel, BakedModel> transform) {
-        overrideModel(event, new ModelResourceLocation(item.getRegistryName(), "inventory"), transform);
+        overrideModel(event, new ModelResourceLocation(Objects.requireNonNull(ForgeRegistries.ITEMS.getKey(item)), "inventory"), transform);
     }
 
     private static void overrideModel(ModelBakeEvent event, ModelResourceLocation mrl,

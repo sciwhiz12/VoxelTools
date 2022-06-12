@@ -5,8 +5,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -23,6 +21,9 @@ import net.minecraftforge.network.PacketDistributor;
 import sciwhiz12.voxeltools.net.SetFreezeTimePacket;
 import sciwhiz12.voxeltools.net.VxNetwork;
 import sciwhiz12.voxeltools.util.PermissionUtil;
+
+import static net.minecraft.network.chat.Component.literal;
+import static net.minecraft.network.chat.Component.translatable;
 
 public class ClockItem extends Item implements IScrollListener {
     public static final ResourceLocation TIME_PREDICATE = new ResourceLocation("time");
@@ -96,17 +97,16 @@ public class ClockItem extends Item implements IScrollListener {
     public void printStatus(Player player, ItemStack stack) {
         MutableComponent status;
         if (isActive(stack)) {
-            status = new TranslatableComponent("status.voxeltools.clock.active").withStyle(ChatFormatting.GREEN);
+            status = translatable("status.voxeltools.clock.active").withStyle(ChatFormatting.GREEN);
         } else {
-            status = new TranslatableComponent("status.voxeltools.clock.inactive").withStyle(ChatFormatting.RED);
+            status = translatable("status.voxeltools.clock.inactive").withStyle(ChatFormatting.RED);
         }
-        MutableComponent worldTime = new TextComponent(
-                String.valueOf(parseTime(player.level.getDayTime() % 24000L)))
+        MutableComponent worldTime = literal(parseTime(player.level.getDayTime() % 24000L))
                 .withStyle(ChatFormatting.BLUE, ChatFormatting.BOLD);
-        MutableComponent storedTime = new TextComponent(String.valueOf(parseTime(getStoredTime(stack))))
+        MutableComponent storedTime = literal(parseTime(getStoredTime(stack)))
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
 
-        player.displayClientMessage(new TranslatableComponent("status.voxeltools.clock", worldTime, storedTime,
+        player.displayClientMessage(translatable("status.voxeltools.clock", worldTime, storedTime,
                 status.withStyle(ChatFormatting.BOLD)).withStyle(ChatFormatting.DARK_GRAY), true);
     }
 

@@ -53,7 +53,6 @@ public class TimeInterceptor {
         }
     }
 
-    @SuppressWarnings("resource")
     @SubscribeEvent
     public static void onRenderTick(RenderTickEvent event) {
         if (Minecraft.getInstance().level != null && freezeTime) {

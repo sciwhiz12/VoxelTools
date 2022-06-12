@@ -12,6 +12,8 @@ import sciwhiz12.voxeltools.item.ILeftClicker;
 import sciwhiz12.voxeltools.net.LeftClickEmptyPacket;
 import sciwhiz12.voxeltools.net.VxNetwork;
 
+import java.util.Objects;
+
 @EventBusSubscriber(bus = Bus.FORGE, modid = VoxelTools.MODID)
 public class InteractListener {
     @SubscribeEvent
@@ -27,7 +29,7 @@ public class InteractListener {
         ItemStack stack = event.getItemStack();
         if (stack.isEmpty() || !(stack.getItem() instanceof ILeftClicker.OnBlock)) { return; }
         ILeftClicker.OnBlock item = (ILeftClicker.OnBlock) event.getItemStack().getItem();
-        item.onLeftClickBlock(event.getPlayer(), event.getWorld(), event.getHand(), event.getPos(), event.getFace());
+        item.onLeftClickBlock(event.getPlayer(), event.getWorld(), event.getHand(), event.getPos(), Objects.requireNonNull(event.getFace()));
         event.setUseBlock(Result.DENY);
         // event.setUseItem(Result.DENY);
         // event.setCanceled(true);
